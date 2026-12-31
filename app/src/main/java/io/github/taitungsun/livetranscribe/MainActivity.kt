@@ -84,6 +84,7 @@ class MainActivity : Activity(), Session.Screen {
     override fun onStart() {
         super.onStart()
         visible = true
+        Session.shown(this)
         applyMic()
         main.post(tick)
     }
@@ -93,6 +94,7 @@ class MainActivity : Activity(), Session.Screen {
         visible = false
         main.removeCallbacks(tick)
         applyMic()
+        Session.hidden()
         super.onStop()
     }
 

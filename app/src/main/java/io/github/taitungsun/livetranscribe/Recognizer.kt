@@ -34,6 +34,7 @@ class Recognizer(
         fun ready()
         fun failed(error: Throwable)
         fun text(text: String, isFinal: Boolean)
+        fun closed()   // after stop(): the model is out of memory
     }
 
     private lateinit var rec: OfflineRecognizer
@@ -52,8 +53,15 @@ class Recognizer(
             }
             listener.ready()
             work()
+            // Only here, on the thread that uses them: freeing them during a decode would crash the app.
+            vad.release()
+            rec.release()
+            listener.closed()
         }
     }
+
+    /** Finishes the sound already waiting, then frees the model. */
+    fun stop() = audio.put(QUIT)
 
     private fun load() {
         // The native code ends the whole app when a file is missing, so look first.
@@ -109,6 +117,7 @@ class Recognizer(
 
         while (true) {
             val frame = audio.take()
+            if (frame === QUIT) return
             if (frame === END) {
                 if (speaking) final(size)
                 vad.reset()
@@ -164,6 +173,7 @@ class Recognizer(
     companion object {
         private const val SLOW_SEGMENT = 8 * RATE
         val END = FloatArray(0)                       // finish the sentence in progress
+        private val QUIT = FloatArray(0)
         private const val PRE_ROLL = RATE * 6 / 10   // keep the start of the first word
     }
 }

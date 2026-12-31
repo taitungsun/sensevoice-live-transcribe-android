@@ -16,6 +16,7 @@ abstract class EngineTest {
         System.load(File("../tools/win-jni/onnxruntime.dll").canonicalPath)
         val out = java.util.Collections.synchronizedList(ArrayList<Pair<String, Boolean>>())
         val ready = CountDownLatch(1)
+        val closed = CountDownLatch(1)
         var error: Throwable? = null
         val audio = java.util.concurrent.LinkedBlockingQueue<FloatArray>()
         val r = Recognizer(null, File(assets, "models/silero_vad.onnx").path, "models/model.int8.onnx",
@@ -23,6 +24,7 @@ abstract class EngineTest {
             override fun ready() = ready.countDown()
             override fun failed(error_: Throwable) { error = error_; ready.countDown() }
             override fun text(text: String, isFinal: Boolean) { out += text to isFinal }
+            override fun closed() = closed.countDown()
         })
         r.start()
         assertTrue(ready.await(60, TimeUnit.SECONDS))
@@ -33,6 +35,8 @@ abstract class EngineTest {
         audio.put(Recognizer.END)
         var last = -1
         while (audio.isNotEmpty() || out.size != last) { last = out.size; Thread.sleep(1500) }
+        r.stop()
+        assertTrue(closed.await(10, TimeUnit.SECONDS))
         out.forEach { println(it) }
         return out
     }
