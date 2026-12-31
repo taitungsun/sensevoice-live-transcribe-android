@@ -10,6 +10,7 @@ import com.k2fsa.sherpa.onnx.OfflineSenseVoiceModelConfig
 import com.k2fsa.sherpa.onnx.SileroVadModelConfig
 import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
+import java.io.File
 import java.util.concurrent.LinkedBlockingQueue
 import kotlin.concurrent.thread
 
@@ -18,9 +19,12 @@ const val WINDOW = 512   // Silero VAD frame
 
 /** Sound -> voice detection -> SenseVoice, on its own thread. Same steps as engine.py in the PC version. */
 class Recognizer(
-    private val assets: AssetManager?,   // null: [dir] is a folder on disk (tests)
-    private val dir: String,
+    private val assets: AssetManager?,   // null: [silero] is a file on disk (tests)
+    private val silero: String,
+    private val model: String,           // files on disk
+    private val tokens: String,
     private val fixer: () -> TextFix,
+    private val audio: LinkedBlockingQueue<FloatArray>,
     private val minPartialMs: Int,
     private val maxSegment: Int = 12 * RATE,   // a speaker who never pauses is cut at this length
     private val tail: Int = 3 * RATE,          // ... at the quietest point of this last part
@@ -32,7 +36,6 @@ class Recognizer(
         fun text(text: String, isFinal: Boolean)
     }
 
-    val audio = LinkedBlockingQueue<FloatArray>()
     private lateinit var rec: OfflineRecognizer
     private lateinit var vad: Vad
     private lateinit var fix: TextFix
@@ -53,25 +56,23 @@ class Recognizer(
     }
 
     private fun load() {
-        val model = "$dir/sensevoice/model.int8.onnx"
-        val tokens = "$dir/sensevoice/tokens.txt"
-        val silero = "$dir/silero_vad.onnx"
         // The native code ends the whole app when a file is missing, so look first.
-        assets?.let { a -> for (f in listOf(model, tokens, silero)) a.open(f).close() }
+        for (f in listOf(model, tokens)) File(f).inputStream().close()
+        assets?.open(silero)?.close()
         fix = fixer()
         vad = Vad(assets, VadModelConfig().apply {
             sileroVadModelConfig = SileroVadModelConfig(silero, 0.4f, 0.5f, 0.2f, WINDOW, 60f)
             sampleRate = RATE
         })
-        rec = OfflineRecognizer(assets, OfflineRecognizerConfig().apply {
+        rec = OfflineRecognizer(null, OfflineRecognizerConfig().apply {
             featConfig = FeatureConfig(RATE, 80, 0f)
             modelConfig = OfflineModelConfig().apply {
                 senseVoice = OfflineSenseVoiceModelConfig().apply {
-                    this.model = model
+                    this.model = this@Recognizer.model
                     language = "zh"
                     useInverseTextNormalization = true
                 }
-                this.tokens = tokens
+                this.tokens = this@Recognizer.tokens
                 numThreads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
             }
         })

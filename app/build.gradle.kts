@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.taitungsun.livetranscribe"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.2.0"
         ndk { abiFilters += "arm64-v8a" }
     }
     buildFeatures { buildConfig = true }
@@ -29,7 +29,12 @@ android {
         }
     }
     buildTypes {
-        release { signingConfig = signingConfigs.getByName(if (ksFile != null) "release" else "debug") }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName(if (ksFile != null) "release" else "debug")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -38,9 +43,11 @@ android {
     kotlinOptions { jvmTarget = "17" }
     lint { abortOnError = false }
 
-    androidResources { noCompress += "onnx" }
     packaging {
-        jniLibs { excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so") }
+        jniLibs {
+            useLegacyPackaging = true   // compressed: a much smaller download
+            excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
+        }
     }
     testOptions {
         unitTests.isReturnDefaultValues = true

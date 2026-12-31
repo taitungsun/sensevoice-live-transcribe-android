@@ -4,6 +4,7 @@ build/
 local.properties
 app/libs/
 app/src/main/assets/models/
+app/models/
 tools/win-jni/
 release/
 *.p12

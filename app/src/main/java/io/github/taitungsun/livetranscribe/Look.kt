@@ -101,3 +101,27 @@ class Meter(context: Context, color: Int) : View(context) {
         val SHAPE = floatArrayOf(.45f, .7f, 1f, .8f, .95f, .65f, .4f)
     }
 }
+
+/** A progress line in our own colours; the stock one comes out inverted on Boox. */
+class ProgressLine(context: Context, private val back: Int, private val front: Int) : View(context) {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    var percent = 0
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
+    init {
+        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO   // the text below says the same
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        val r = height / 2f
+        paint.color = back
+        canvas.drawRoundRect(0f, 0f, width.toFloat(), height.toFloat(), r, r, paint)
+        paint.color = front
+        if (percent > 0) canvas.drawRoundRect(0f, 0f, maxOf(width * percent / 100f, height.toFloat()), height.toFloat(), r, r, paint)
+    }
+}

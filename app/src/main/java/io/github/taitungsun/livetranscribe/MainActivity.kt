@@ -75,7 +75,7 @@ class MainActivity : Activity(), Session.Screen {
         Session.start(this)
         Session.mic.choice = prefs.getString("mic", null)
         Session.screen = this
-        if (!prefs.getBoolean("setup_done", false)) setup = Setup(this)
+        if (!prefs.getBoolean("setup_done", false) || !hasModel()) setup = newSetup()
         else if (state == null) Session.listening = true     // like the PC version: listens when opened
         build()
         getSystemService(AudioManager::class.java).registerAudioDeviceCallback(devices, main)
@@ -123,13 +123,23 @@ class MainActivity : Activity(), Session.Screen {
     }
 
     // ---- microphone -------------------------------------------------------
+    private fun hasModel() = Session.model.state == ModelFile.State.READY
+
+    /** Only the missing steps: a tablet that was set up before may just need the model. */
+    private fun newSetup() = Setup(this, listOfNotNull(
+        Setup.Step.NOTICE.takeIf { !prefs.getBoolean("setup_done", false) },
+        Setup.Step.MODEL.takeIf { !hasModel() },
+        Setup.Step.MIC.takeIf { !prefs.getBoolean("setup_done", false) },
+        Setup.Step.LOOK.takeIf { !prefs.getBoolean("setup_done", false) },
+        Setup.Step.TRY.takeIf { !prefs.getBoolean("setup_done", false) }))
+
     fun mayListen() = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
     fun applyMic() {
         val on = visible && mayListen() && (setup?.wantsMic ?: (Session.listening && Session.ready))
         if (on) Session.mic.start() else Session.mic.stop()
         // The student reads without touching the screen.
-        if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (on || Session.model.busy) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         refresh()
     }
@@ -370,7 +380,7 @@ class MainActivity : Activity(), Session.Screen {
             go.paint(back)
         }
         alert.text = when {
-            Session.failed -> "無法載入語音模型，請重新安裝，或關閉其他程式再試一次"
+            Session.failed -> "無法載入語音模型，請關閉其他程式再試一次"
             on && !Session.micOk -> "麥克風沒有聲音，請檢查麥克風是否接好或被靜音"
             else -> ""
         }
@@ -383,7 +393,7 @@ class MainActivity : Activity(), Session.Screen {
         override fun run() {
             val level = Session.mic.level
             val share = if (level < 1e-3f) 0f else ((20 * log10(level) + 60) / 55).coerceIn(0f, 1f)
-            setup?.level(share) ?: meter.show(share)
+            setup?.tick(share) ?: meter.show(share)
             main.postDelayed(this, if (Look.EINK) 500 else 60)
         }
     }
@@ -438,7 +448,7 @@ class MainActivity : Activity(), Session.Screen {
                 prefs.edit().clear().apply()
                 useMic(null)
                 Session.listening = false
-                setup = Setup(this)
+                setup = newSetup()
                 build()
                 applyMic()
             }.setNegativeButton("取消", null).show()
