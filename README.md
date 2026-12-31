@@ -1,6 +1,13 @@
-# 即時字幕（Android）
+# SPEDKIT 即時字幕（Android）
 
-把老師說的話即時變成螢幕上的文字，給需要搭配文字理解課堂內容的學生使用。SPEDKIT 特教工具箱的輔助工具，也有 [Windows 版](https://github.com/taitungsun/sensevoice-live-transcribe)。
+**SenseVoice Live Transcribe for Android**
+
+[![Version](https://img.shields.io/github/v/release/taitungsun/sensevoice-live-transcribe-android?label=version&color=blue)](../../releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-blue)](#需要的設備)
+[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi)](https://ko-fi.com/izensun)
+
+把老師說的話即時變成螢幕上的文字，給需要搭配文字理解課堂內容的學生使用。SPEDKIT 特教工具箱的輔助工具。
 
 目前是試用版，還沒有在課堂上測試過。
 
@@ -10,6 +17,20 @@
 - **麥克風提醒**：沒有聲音時會出現紅色提示
 - **不留紀錄**：不會錄音，字幕也不會存檔，關閉程式後就會消失
 
+---
+
+## 選擇版本
+
+| | [Windows 版](https://github.com/taitungsun/sensevoice-live-transcribe) | **Android 版**（本頁） |
+|---|---|---|
+| 適合的設備 | Windows 10 或 11 電腦 | Android 8.0 以上的手機或平板 |
+| 下載 | [下載 Windows 版](https://github.com/taitungsun/sensevoice-live-transcribe/releases/latest) | [下載 Android 版](https://github.com/taitungsun/sensevoice-live-transcribe-android/releases/latest) |
+| 網路 | 下載後不需要網路 | 第一次開啟時下載語音模型，之後不需要網路 |
+| 字幕存檔 | 可以存成文字檔 | 不存檔 |
+| 自訂詞庫 | 有 | 沒有 |
+
+---
+
 ## 需要的設備
 
 - Android 8.0 以上，64 位元（arm64）的手機或平板
@@ -17,9 +38,28 @@
 - 第一次使用時需要網路，下載約 240 MB 的語音模型，建議使用 Wi-Fi
 - 麥克風離說話的人越近越準，建議用領夾式麥克風
 
+---
+
+## 安裝
+
+安裝檔約 11 MB，可以選一種方式安裝。
+
+**直接下載**
+
+1. 用手機或平板開啟[下載頁](https://github.com/taitungsun/sensevoice-live-transcribe-android/releases/latest)，點選 `.apk` 檔案。
+2. 開啟下載的檔案。系統詢問時，允許安裝這個來源的程式，再按「安裝」。
+
+**使用 Obtainium（方便日後更新）**
+
+1. 先安裝 [Obtainium](https://github.com/ImranR98/Obtainium)。
+2. 在 Obtainium 新增應用程式，貼上網址 `https://github.com/taitungsun/sensevoice-live-transcribe-android`，再按「＋」。
+3. 按「安裝」。
+
+---
+
 ## 第一次使用
 
-安裝檔約 11 MB。第一次開啟時，照著畫面完成五個步驟：
+第一次開啟時，照著畫面完成五個步驟：
 
 1. 閱讀使用說明
 2. 下載語音模型（中斷後可以繼續，不用重來）
@@ -28,6 +68,8 @@
 5. 試說一句話
 
 使用 BOOX 時，如果點了圖示沒有反應，請到「應用」→ ❄ →「凍結設置」，關閉「即時字幕」的凍結。
+
+---
 
 ## 使用說明
 
@@ -39,13 +81,41 @@
 - **技術說明**：採用離線語音處理系統 SenseVoice，因此文字可能會有錯誤。
 - 設定完成後，程式一打開就會開始聽，離開程式時麥克風會自動關閉。
 
-## 意見回饋
+---
 
-Mastodon：[@izensun](https://mastodon.social/@izensun)
+## 更新
+
+下載新版安裝檔直接安裝，或在 Obtainium 按「更新」。不用先移除舊版，設定和語音模型會保留。
+
+---
+
+## 移除
+
+長按圖示，選擇解除安裝。設定和語音模型會一起刪除。
+
+---
+
+## 系列作品
+
+即時字幕屬於 **SPEDKIT 特教工具箱**，同系列還有：
+
+- [SEAM 特殊教育行政管理系統](https://github.com/taitungsun/seam)
+- [IST 間接服務紀錄系統](https://github.com/taitungsun/indirect-service-tracker)
+- [SEIA 特殊教育鑑定評估系統](https://github.com/taitungsun/seia)
+
+---
 
 ## 開發
 
 建置方式請見 [DEVELOP.md](DEVELOP.md)。
+
+---
+
+## 版本資訊
+
+各版本的更新內容請見 [Releases](../../releases)。
+
+---
 
 ## 授權
 
@@ -58,3 +128,18 @@ Mastodon：[@izensun](https://mastodon.social/@izensun)
 - [OpenCC](https://github.com/BYVoid/OpenCC) 簡繁轉換字典（Apache 2.0）
 - 圖示中的「字」取自 Noto Sans TC（SIL OFL 1.1）
 - SPEDKIT 標誌
+
+---
+
+## 支持開發
+
+如果這個工具對您有幫助，歡迎透過 Ko-fi 請我喝杯咖啡
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/izensun)
+
+---
+
+## 作者
+
+Designed by [@izensun](https://mastodon.social/@izensun)，歡迎到 Mastodon 提供意見<br>
+Built with [Claude](https://claude.ai) (Anthropic)
