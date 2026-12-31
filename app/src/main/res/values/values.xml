@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">即時字幕</string>
+    <color name="olive">#5E6A2B</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/olive</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

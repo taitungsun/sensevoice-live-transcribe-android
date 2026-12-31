@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/make_icon.py; glyph from Noto Sans TC Bold (SIL OFL 1.1) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#D5DFA0" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M24.5,51.2 V56.8 M30.5,47.2 V60.8 M77.5,47.2 V60.8 M83.5,51.2 V56.8" />
+    <path android:fillColor="#FFFFFF" android:pathData="M51.37 54.74V56.88H36.41V61.46H51.37V67.45C51.37 68.01 51.12 68.17 50.32 68.17C49.52 68.17 46.46 68.17 44.01 68.09C44.81 69.38 45.78 71.55 46.1 73C49.44 73 52.01 72.92 53.9 72.2C55.91 71.47 56.51 70.14 56.51 67.57V61.46H71.59V56.88H56.51V56.23C59.93 54.26 63.11 51.65 65.48 49.19L62.26 46.7L61.14 46.94H43.28V51.41H56.27C54.74 52.65 53.01 53.9 51.37 54.74ZM50.12 36.45C50.68 37.21 51.21 38.18 51.65 39.1H36.57V48.35H41.31V43.65H66.32V48.35H71.31V39.1H57.4C56.83 37.81 55.91 36.21 54.94 35Z" />
+</vector>

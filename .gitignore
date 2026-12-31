@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+app/libs/
+app/src/main/assets/models/
+tools/win-jni/
+release/
+*.p12
+*.jks
+docs/splash/
